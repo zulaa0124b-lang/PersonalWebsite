@@ -1,0 +1,263 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe4e6 0%, #fef3c7 50%, #e0e7ff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    background-image: 
+        radial-gradient(rgba(225, 29, 72, 0.15) 1.5px, transparent 1.5px),
+        linear-gradient(135deg, #ffe4e6 0%, #fef3c7 50%, #e0e7ff 100%);
+    background-size: 24px 24px, 100% 100%;
+}
+/* Floating background orbs */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    z-index: 0;
+    animation: float 8s ease-in-out infinite;
+}
+.orb-1 {
+    width: 300px;
+    height: 300px;
+    background: rgba(244, 63, 94, 0.25);
+    top: 10%;
+    left: 15%;
+}
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    background: rgba(99, 102, 241, 0.2);
+    bottom: 10%;
+    right: 15%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    justify-content: space-around;
+    padding: 25px 20px;
+    z-index: 1;
+    border-bottom: 2px solid rgba(225, 1, 72, 0.1); /* Thin divider line */
+    padding-bottom: 15px; /* Adjust padding to accommodate the divider */
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #334155;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.navbar a:hover, .navbar a.active {
+    background: rgba(255, 255, 255, 0.6);
+    color: #e11d48;
+    transform: translateY(4px);
+}
+
+.container {
+    width: 100%;             /* Takes up available space */
+    max-width: 1000px;       /* Caps the size at your intended 1000px desktop width */
+    min-height: 700px;       /* Ensures it keeps your desired height on large screens */
+    margin: 40px auto;       /* Centers the card nicely with breathing room */
+    padding: 50px 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(225, 29, 72, 0.08);
+    z-index: 1;
+    box-sizing: border-box;  /* Ensures padding doesn't push width past 100% */
+    transition: transform 0.3s ease;
+}
+.container:hover {
+    transform: translateY(-4px);
+}
+.container {
+    position: relative; /* Anchors all stickers to the card! */
+}
+
+/* Shared rules for ALL stickers */
+.sticker {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    animation: float 3.5s ease-in-out infinite;
+}
+
+/* Individual positions, colors, and tilts */
+.s1 { /* Top-left corner sticker */
+    top: -18px;
+    left: -12px;
+    font-size: 2rem;
+    color: #f43f5e;
+    transform: rotate(-12deg);
+}
+
+.s2 { /* Top-right corner sparkle */
+    top: -15px;
+    right: 20px;
+    font-size: 2.2rem;
+    color: #fbbf24;
+    animation-delay: 0.8s;
+}
+
+.s3 { /* Bottom-left swirl */
+    bottom: -20px;
+    left: 25px;
+    font-size: 2rem;
+    color: #fb7185;
+    transform: rotate(10deg);
+    animation-delay: 1.5s;
+}
+
+.s4 { /* Bottom-right sparkle */
+    bottom: -15px;
+    right: -10px;
+    font-size: 1.8rem;
+    color: #f59e0b;
+    animation-delay: 2.1s;
+}
+
+.s5 { /* Floating gently near the top-right inside edge */
+    top: 25px;
+    right: 30px;
+    font-size: 1.4rem;
+    color: #fda4af;
+    animation-delay: 1.2s;
+}
+.container {
+    position: relative;
+}
+.circle {
+    width: 310px;
+    height: 310px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    border: 5px solid #f6d5dc;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.15);
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    object-position: 90% 80%;
+}
+/* Stack the pill badge above your name and align them left */
+.header-group {
+    display: flex;
+    flex-direction: column;   /* Forces badge on top, name on bottom */
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+/* Make "Get to know me" pill slightly larger */
+.box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffe4e6;      
+    color: #e11d48;
+    font-size: 0.95rem;       /* Slightly larger text */
+    font-weight: 700;
+    padding: 8px 16px;        /* Slightly larger padding */
+    border-radius: 20px;      
+    margin-bottom: 10px;      /* Space between badge and name */
+}
+.intro-row {
+    display: flex;
+    align-items: center;      /* Vertically centers the text next to your circle */
+    gap: 32px;                /* Adds space between your photo and text */
+    text-align: left;         /* Left-aligns your bio text */
+}
+/* Make your name bigger and bolder below it */
+.header-group h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #334155;
+    margin: 0;
+}
+
+/* Apply the handwritten font and style the bio paragraph */
+.intro-text {
+    font-family: 'Schoolbell', cursive; /* Handwritten font */
+    font-size: 1.1rem;                 /* Slightly larger for readability */             
+    color: #475569;
+    max-width: 600px;        
+}
+/* The horizontal shelf holding all 3 cards */
+.bento-row {
+    display: flex;              /* Lines the 3 boxes up side-by-side */
+    gap: 20px;                  /* Even spacing between the 3 boxes */
+    margin-top: 80px;           /* Pushes the row down below your photo & bio */
+    width: 100%;
+}
+
+/* Each individual mini-card */
+.bento-card {
+    flex: 1;                    /* Magic rule: makes all 3 boxes equal width! */
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.05);
+}
+.university-logo {
+    width: 110px;
+    height: auto;
+}
+.container1 {
+    width: 100%;             /* Takes up available space */
+    max-width: 1000px;       /* Caps the size at your intended 1000px desktop width */
+    min-height: 700px;       /* Ensures it keeps your desired height on large screens */
+    margin: 40px auto;       /* Centers the card nicely with breathing room */
+    padding: 50px 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(225, 29, 72, 0.08);
+    z-index: 1;
+    box-sizing: border-box;  /* Ensures padding doesn't push width past 100% */
+    transition: transform 0.3s ease;
+}
+.container1:hover {
+    transform: translateY(-4px);
+}
+.personality {
+    width: 150px;
+    height: auto;
+    margin: 20px 0;
+}
