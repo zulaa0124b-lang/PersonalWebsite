@@ -200,7 +200,7 @@ body {
     gap: 32px;                /* Adds space between your photo and text */
     text-align: left;         /* Left-aligns your bio text */
 }
-/* Make your name bigger and bolder below it */
+/* Make name bigger and bolder below it */
 .header-group h1 {
     font-size: 2.5rem;
     font-weight: 800;
@@ -215,7 +215,12 @@ body {
     color: #475569;
     max-width: 600px;        
 }
-/* The horizontal shelf holding all 3 cards */
+.enfp-sticker {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 90px;
+}
 .bento-row {
     display: flex;              /* Lines the 3 boxes up side-by-side */
     gap: 20px;                  /* Even spacing between the 3 boxes */
@@ -237,27 +242,209 @@ body {
     width: 110px;
     height: auto;
 }
+
 .container1 {
-    width: 100%;             /* Takes up available space */
-    max-width: 1000px;       /* Caps the size at your intended 1000px desktop width */
-    min-height: 700px;       /* Ensures it keeps your desired height on large screens */
-    margin: 40px auto;       /* Centers the card nicely with breathing room */
+    width: 90%;
+    max-width: 1000px;
+    min-height: 700px;
+    margin: 40px auto;
     padding: 50px 40px;
+
     text-align: center;
     background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(16px);
+
     border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 24px;
     box-shadow: 0 20px 40px rgba(225, 29, 72, 0.08);
+
+    box-sizing: border-box;
     z-index: 1;
-    box-sizing: border-box;  /* Ensures padding doesn't push width past 100% */
     transition: transform 0.3s ease;
 }
+
 .container1:hover {
     transform: translateY(-4px);
 }
-.personality {
-    width: 150px;
-    height: auto;
-    margin: 20px 0;
+
+/* Main heading */
+.container1 h1 {
+    font-size: 2rem;
+    color: #1f2937;
+    max-width: 750px;
+    margin: 0 auto 16px;
+}
+
+/* Subtitle */
+.first-paragraph {
+    font-size: 1.05rem;
+    color: #4b5563;
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+/* Main image */
+.image-wrap {
+    position: relative;
+    max-width: 750px;
+    margin: 30px auto 45px;
+}
+
+.image-wrap img {
+    width: 100%;
+    display: block;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* Image label */
+.image-badge {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+}
+
+/* Section labels */
+.second-paragraph {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: #a36c7b;
+    margin-bottom: 10px;
+}
+
+/* Section headings */
+.container1 h3 {
+    font-size: 1.4rem;
+    color: #1f2937;
+    margin-bottom: 16px;
+}
+
+/* Body text */
+.body-text {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #374151;
+    text-align: center;
+}
+
+/* Divider */
+.divider {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 20px auto;
+}
+
+.bento-row1 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+    width: 100%;
+}
+
+/* Each individual mini-card */
+.bento-card1 {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    padding: 24px 20px;
+    text-align: left;
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.05);
+}
+
+/* Third card sits underneath the first two, spanning both */
+.bento-card1:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+.card-number {
+    margin: 0;
+    font-size: 2rem;
+
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-title {
+    margin: 0;
+    color: #34445b;
+    font-size: 1.1rem;
+}
+
+.card-content p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* ---------- Responsive ---------- */
+img { max-width: 100%; }
+.container, .container1 { width: 92%; min-height: 0; }
+.navbar { flex-wrap: wrap; gap: 8px; }
+
+/* Large monitors: scale everything up */
+@media (min-width: 1600px) {
+    html { font-size: 118%; }
+    .navbar, .container, .container1 { max-width: 1200px; }
+}
+@media (min-width: 2400px) {
+    html { font-size: 150%; }
+    .navbar, .container, .container1 { max-width: 1600px; }
+    .image-wrap { max-width: 1100px; }
+}
+
+/* Tablets */
+@media (max-width: 860px) {
+    .intro-row { flex-direction: column; text-align: center; }
+    .header-group { align-items: center; }
+    .enfp-sticker { position: static; margin-bottom: 8px; }
+    .bento-row { flex-direction: column; margin-top: 40px; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    .container, .container1 { width: 94%; padding: 30px 20px; margin: 24px auto; }
+    .container1 h1 { font-size: 1.6rem; }
+    .header-group h1 { font-size: 2rem; }
+    .circle { width: min(310px, 100%); height: auto; aspect-ratio: 1; }
+    .navbar { padding: 15px 10px; }
+    .navbar a { padding: 6px 10px; font-size: 0.9rem; }
+    .image-wrap { margin: 25px auto 35px; }
+    .bento-row1 { grid-template-columns: minmax(0, 1fr); }
+    .orb { width: 200px; height: 200px; }
+}
+
+/* Keep the "Get to know me" card compact when stacked */
+@media (max-width: 860px) {
+    .intro-row { gap: 16px; }
+    .circle { width: 220px; height: 220px; }
+    .enfp-sticker { position: absolute; top: 16px; right: 16px; width: 70px; margin: 0; }
+    .header-group { margin-bottom: 12px; }
+    .bento-row { gap: 12px; margin-top: 24px; }
+    .bento-card { flex: none; padding: 14px 16px; }
+    .university-logo { width: 80px; }
+}
+@media (max-width: 600px) {
+    .container { padding: 24px 16px; }
+    .circle { width: 170px; height: 170px; }
+    .enfp-sticker { width: 48px; top: 14px; right: 10px; }
+    .intro-text { font-size: 0.95rem; }
+}
+
+@media (max-width: 860px) {
+    .s5 { display: none; }
 }
